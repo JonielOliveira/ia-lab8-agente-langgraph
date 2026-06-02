@@ -1,0 +1,20 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	supervisor(supervisor)
+	subagente_pesquisa(subagente_pesquisa)
+	subagente_calculo(subagente_calculo)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> supervisor;
+	subagente_calculo --> supervisor;
+	subagente_pesquisa --> supervisor;
+	supervisor -.-> __end__;
+	supervisor -.-> subagente_calculo;
+	supervisor -.-> subagente_pesquisa;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
